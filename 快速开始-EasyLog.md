@@ -1,5 +1,8 @@
+
 0. 创建一个 `webapi` 项目, 引用`EasyLog` (`TODO:` 还没有任何release版), `nuget`中按需引用 `Serilog.Sinks` [https://www.nuget.org/packages?q=serilog.sinks](serilog.sinks)
+
 1. 注入服务
+
 ```C#
 using EasyLog.WriteLog;
 
@@ -12,23 +15,27 @@ public void ConfigureServices(IServiceCollection services)
     ...
 }
 ```
+
 2. 配置 `Serilog`
-using Serilog;
 
 ```C#
+using Serilog;
+
 public void Configure(IApplicationBuilder app)
 {
     ...
     app.UseEasyLogger(options =>
     {
-        options.App = "SampleWeb"; 
+        options.App = "SampleWeb";
         // 创建 Serilog.Core.Logger 实例 通常如下所示
         options.Serilog = new LoggerConfiguration().WriteTo.ColoredConsole().CreateLogger();
     });
     ...
 }
 ```
+
 3. 在 `controller` 中写一条日志
+
 ```C#
 using EasyLog.WriteLog;
 
@@ -43,7 +50,9 @@ public class WeatherForecastController : ControllerBase
         => _log.Information("just information");
 }
 ```
+
 输出的日志(没必**详细**了解这些字段, 这些字段只是在查询中提供**快速定位**功能)
+
 ```text
 easy_logger(
     "SampleWeb", // 指定的 appid
