@@ -6,6 +6,8 @@ using EasyLog.WriteLog;
 public void ConfigureServices(IServiceCollection services)
 {
     ...
+    services.AddHttpContextAccessor(); // 可选: 取决于是否需要启用 log trace id 字段
+    ...
     services.AddEasyLogger();
     ...
 }
@@ -52,7 +54,7 @@ easy_logger(
     null, // 过滤字段1 可在调用手动指定 : _log.Information("just information", filter1: userId);
     null, // 过滤字段2 同上
     "100.0.175.101", // 服务器ip地址(不一定准确)
-    "dba0e65b-27f2-483b-b0c5-571b2528b202", // 追踪id (如在一次请求中记录多条日志, 此值可以将这些日志串联, 形成日志追踪)
+    "dba0e65b-27f2-483b-b0c5-571b2528b202", // trace id (如在一次请求中记录多条日志, 此值可以将这些日志串联, 形成日志追踪)
     [
         "EasyLog.WriteLog.EasyLogStart.<>c__DisplayClass16_0.<<UseEasyLogHttp>b__2>d.MoveNext()", // 管道
         "EasyLog.WriteLog.EasyLogStart.FormatResponse(HttpResponse response, Func`1 next)",  // 管道 
