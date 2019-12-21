@@ -1,4 +1,4 @@
-0. 创建一个 `webapi` 项目, 引用`EasyLog` (`TODO:` 还没有任何release版), 按需引用 [https://www.nuget.org/packages?q=serilog.sinks](serilog.sinks)
+0. 创建一个 `webapi` 项目, 引用`EasyLog` (`TODO:` 还没有任何release版), `nuget`中按需引用 `Serilog.Sinks` [https://www.nuget.org/packages?q=serilog.sinks](serilog.sinks)
 1. 注入服务
 ```C#
 using EasyLog.WriteLog;
